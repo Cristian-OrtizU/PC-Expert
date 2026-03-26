@@ -1,0 +1,113 @@
+:root { 
+    --glass: rgba(255, 255, 255, 0.1); 
+    --neon: #00f2ff; 
+}
+body { 
+    background: #0f0f12; 
+    color: #fff; 
+    font-family: 'Inter', sans-serif; 
+    overflow-x: hidden; 
+}
+.hero-bg { 
+    background: linear-gradient(45deg, #0f0f12 30%, rgba(0, 242, 255, 0.1) 100%); 
+    padding: 60px 0; 
+}
+.navbar-brand { 
+    font-family: 'Orbitron', sans-serif; 
+    letter-spacing: 2px; 
+    color: var(--neon) !important; 
+}
+.glass-card { 
+    background: var(--glass); 
+    backdrop-filter: blur(10px); 
+    border: 1px solid rgba(255,255,255,0.1); 
+    border-radius: 20px; 
+    transition: 0.3s; 
+}
+.glass-card:hover { 
+    border-color: var(--neon); 
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.2); 
+}
+.step-indicator { 
+    width: 40px; 
+    height: 40px; 
+    border-radius: 50%; 
+    background: #222; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-weight: bold; 
+    border: 2px solid var(--neon); 
+    margin-bottom: 10px; 
+}
+.component-img { 
+    height: 120px; 
+    object-fit: cover; 
+    border-radius: 15px; 
+    margin-bottom: 15px; 
+}
+.ai-pulse { 
+    animation: pulse-red 2s infinite; 
+}
+@keyframes pulse-red { 
+    0% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.4); } 
+    70% { box-shadow: 0 0 0 15px rgba(255, 71, 87, 0); } 
+    100% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0); } 
+}
+.btn-neon { 
+    background: var(--neon); 
+    color: #000; 
+    font-weight: bold; 
+    border: none; 
+    border-radius: 10px; 
+    transition: 0.3s; 
+}
+.btn-neon:hover { 
+    background: #fff; 
+    box-shadow: 0 0 20px var(--neon); 
+}
+/* --- RESET Y ESTILO DE DIAGNÓSTICO IA --- */
+
+#panel-diagnostico {
+    padding: 10px 0;
+}
+
+/* Forzamos que la alerta sea transparente y use cristal */
+#panel-diagnostico .alert {
+    background: rgba(255, 255, 255, 0.05) !important; /* Fondo casi invisible */
+    backdrop-filter: blur(12px) !important;
+    border: none !important;
+    border-left: 5px solid !important; /* Solo el borde lateral */
+    color: #fff !important;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    margin-bottom: 0;
+}
+
+/* Solo cambiamos el color del borde lateral según el estado */
+#panel-diagnostico .alert-success {
+    border-left-color: #00ffcc !important; /* Verde Neón */
+}
+
+#panel-diagnostico .alert-danger {
+    border-left-color: #ff4d4d !important; /* Rojo Neón */
+}
+
+#panel-diagnostico .alert-warning {
+    border-left-color: #ffcc00 !important; /* Oro/Ámbar */
+}
+
+/* Estilo para el texto dentro de la alerta */
+#panel-diagnostico .alert strong {
+    color: #00f2ff; /* El título siempre en cian tecnológico */
+    display: block;
+    margin-bottom: 4px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+}
+
+#panel-diagnostico .alert span {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.85rem;
+}
